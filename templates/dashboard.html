@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jimmy Sakala | Software Engineering Portfolio & Projects</title>
+  <meta name="description"
+    content="Portfolio of Jimmy Sakala: Software Engineering student at the University of Zambia. Explore project presentations, system architectures, technical skills, academic journey, and certifications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body class="dashboard-page">
+
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Mobile Top Navigation -->
+  <div class="mobile-topbar">
+    <div class="mobile-brand">
+      <img src="{{ url_for('static', filename='images/myself.jpeg') }}" alt="Jimmy Sakala" class="avatar-small" />
+      <span class="mono">jimmy@portfolio</span>
+    </div>
+    <button class="mobile-toggle" id="navToggle" aria-label="Toggle navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="dashboard">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="profile-card-mini">
+          <div class="avatar-container">
+            <img src="{{ url_for('static', filename='images/myself.jpeg') }}" alt="Jimmy Sakala" class="avatar-img" />
+            <span class="status-indicator online" title="Active / Open to opportunities"></span>
+          </div>
+          <div class="profile-info">
+            <div class="profile-name">Jimmy Sakala</div>
+            <div class="profile-tag">BSc Software Engineering</div>
+          </div>
+        </div>
+
+        <div class="sidebar-status-badge">
+          <span class="dot"></span> Open to Internships & Roles
+        </div>
+
+        <a href="{{ url_for('index') }}" class="back-home">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>Terminal Home</span>
+        </a>
+      </div>
+
+      <div class="nav-group-label">Navigation</div>
+      <ul class="nav-links">
+        <li><a href="#about"><span class="idx">~/</span>about</a></li>
+        <li><a href="#skills"><span class="idx">~/</span>skills</a></li>
+        <li><a href="#projects"><span class="idx">~/</span>projects</a></li>
+        <li><a href="#community"><span class="idx">~/</span>community & gdg</a></li>
+        <li><a href="#education"><span class="idx">~/</span>education & travel</a></li>
+        <li><a href="#certifications"><span class="idx">~/</span>certifications</a></li>
+        <li><a href="#contact"><span class="idx">~/</span>contact</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="social-mini-row">
+          <a href="https://github.com/CodeNomad-tech" target="_blank" rel="noopener" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/jimmy-james-%F0%9F%91%BE-331b46385/" target="_blank" rel="noopener"
+            title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+          </a>
+        </div>
+        <div class="copyright">© 2026 Jimmy Sakala</div>
+        <div class="footer-email"><a href="mailto:jamessakala494@gmail.com">jamessakala494@gmail.com</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main">
+
+      <!-- ================= ABOUT ME ================= -->
+      <section class="panel" id="about">
+        <p class="eyebrow">whoami --verbose</p>
+        <h2>About Me</h2>
+
+        <div class="about-hero-grid">
+          <div class="about-photo-card">
+            <div class="img-frame zoomable"
+              data-caption="Jimmy Sakala — Software Engineering Student at the University of Zambia">
+              <img src="{{ url_for('static', filename='images/myself.jpeg') }}" alt="Jimmy Sakala" />
+              <div class="zoom-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+                <span>Click to expand</span>
+              </div>
+            </div>
+            <div class="photo-caption-tag">
+              <span class="mono">📍 University of Zambia Great Eaast Campus</span>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <p class="lead-text">
+              I am a <strong>third-year Software Engineering student</strong> at the University of Zambia passionate
+              about constructing robust, maintainable, and user-centric software systems.
+            </p>
+            <p>
+              My journey bridges structured computer science theory and real-world engineering execution. I specialize
+              in backend system architecture, relational database engineering, RESTful API design, and clean web
+              application frameworks.
+            </p>
+            <p>
+              Whether presenting live database systems to stakeholders, leading collaborative coding workshops, or
+              collaborating in team design sprints, I focus on crafting scalable code that solves genuine operational
+              bottlenecks.
+            </p>
+
+            <div class="about-facts-grid">
+              <div class="fact-card">
+                <div class="fact-label">Location</div>
+                <div class="fact-value">Lusaka, Zambia</div>
+              </div>
+              <div class="fact-card">
+                <div class="fact-label">Institution</div>
+                <div class="fact-value">University of Zambia</div>
+              </div>
+              <div class="fact-card">
+                <div class="fact-label">Degree</div>
+                <div class="fact-value">BSc Software Engineering</div>
+              </div>
+              <div class="fact-card">
+                <div class="fact-label">Specialization</div>
+                <div class="fact-value">Database Administration & Full-Stack Development</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Industry & Professional Exposure Highlight -->
+        <div class="highlight-banner">
+          <div class="highlight-image zoomable"
+            data-caption="Jimmy Sakala during an industry technology visit at ZNBC Studios">
+            <img src="{{ url_for('static', filename='images/myself5.jpeg') }}" alt="Jimmy Sakala at ZNBC" />
+            <div class="zoom-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+          </div>
+          <div class="highlight-text">
+            <span class="mono badge-sub">Industry Exposure</span>
+            <h3>Broadcasting & Enterprise Tech Systems Exposure</h3>
+            <p>Engaging with enterprise digital broadcast and IT infrastructure at the Zambia National Broadcasting
+              Corporation (ZNBC), exploring production-grade broadcast tech, network workflows, and high-availability
+              operations.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section class="panel" id="skills">
+        <p class="eyebrow">SELECT * FROM tech_stack WHERE proficiency >= 90;</p>
+        <h2>Technical Competencies</h2>
+
+        <table class="skills-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Technologies & Frameworks</th>
+              <th>Proficiency Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Core Languages</td>
+              <td>
+                <span class="tag">Python</span>
+                <span class="tag">Java</span>
+                <span class="tag">JavaScript (ES6+)</span>
+                <span class="tag">SQL</span>
+              </td>
+              <td>Object-Oriented Programming, Logic Design</td>
+            </tr>
+            <tr>
+              <td>Backend & APIs</td>
+              <td>
+                <span class="tag">Flask</span>
+                <span class="tag">RESTful Architecture</span>
+                <span class="tag">CRUD Services</span>
+                <span class="tag">Authentication</span>
+              </td>
+              <td>Endpoint Architecture & Middleware</td>
+            </tr>
+            <tr>
+              <td>Databases</td>
+              <td>
+                <span class="tag">MySQL</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">Schema Normalization</span>
+              </td>
+              <td>Relational Modeling, Indexing, Queries</td>
+            </tr>
+            <tr>
+              <td>Frontend & UI</td>
+              <td>
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">Vanilla JS</span>
+                <span class="tag">Responsive UI/UX</span>
+              </td>
+              <td>Modern Glassmorphism & Fast Rendering</td>
+            </tr>
+            <tr>
+              <td>Developer Tools</td>
+              <td>
+                <span class="tag">Git</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">VS Code</span>
+                <span class="tag">Postman</span>
+                <span class="tag">Bash</span>
+              </td>
+              <td>Version Control, CI/CD, API Testing</td>
+            </tr>
+            <tr>
+              <td>Methodologies</td>
+              <td>
+                <span class="tag">Agile / Scrum</span>
+                <span class="tag">UML Modeling</span>
+                <span class="tag">Software Testing</span>
+                <span class="tag">Clean Code</span>
+              </td>
+              <td>Architecture Design & Collaborative Sprints</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ================= PROJECTS & PRESENTATIONS ================= -->
+      <section class="panel" id="projects">
+        <p class="eyebrow">ls -la ~/projects/featured_showcase</p>
+        <h2>Featured Projects & Live Presentations</h2>
+
+        <!-- Featured Project 1: Live Presentation with myself2.jpeg -->
+        <article class="featured-project-card">
+          <div class="project-header-bar">
+            <span class="project-index mono">FEATURED PROJECT #01</span>
+            <span class="project-type-badge">Live System Presentation</span>
+          </div>
+
+          <div class="project-showcase-grid">
+            <div class="project-visual-col zoomable"
+              data-caption="Jimmy Sakala presenting the Student Records Management System (Katumbwe Portal) live on display">
+              <div class="presentation-frame">
+                <img src="{{ url_for('static', filename='images/myself2.jpeg') }}"
+                  alt="Jimmy Sakala presenting Student Records Management System" />
+                <div class="visual-tag-overlay">
+                  <span class="dot-live"></span> Live System Demo & Presentation
+                </div>
+                <div class="zoom-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  <span>Click to expand view</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-detail-col">
+              <h3>Student Records Management System (Katumbwe Portal)</h3>
+              <p class="project-desc">
+                An end-to-end database-backed portal built to streamline pupil registration, academic performance
+                tracking, examination record management, and classroom directory management for educational
+                institutions.
+              </p>
+
+              <div class="project-highlights">
+                <div class="feat-item">
+                  <strong>Key Highlights:</strong> Automated pupil registration, examination score aggregation, clean
+                  administrative CRUD tables, and instant query filtering.
+                </div>
+                <div class="feat-item">
+                  <strong>Live Presentation:</strong> Demonstrated system capability, architectural flow, and database
+                  schema live in front of faculty and peers.
+                </div>
+              </div>
+
+              <div class="stack-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">SQL Database</span>
+                <span class="tag">Web Portal</span>
+                <span class="tag">Live Presentation</span>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/CodeNomad-tech" target="_blank" rel="noopener"
+                  class="btn btn-sm btn-primary">
+                  <span>View Repository</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 & 3: Group Meeting & Tech Sessions with myself3.jpeg and myself4.jpeg -->
+        <article class="featured-project-card group-meeting-card">
+          <div class="project-header-bar">
+            <span class="project-index mono">COLLABORATIVE ENGINEERING #02</span>
+            <span class="project-type-badge">Team Sprints & Group Architecture Meetings</span>
+          </div>
+
+          <div class="group-meeting-grid">
+            <div class="group-photos-duo">
+              <div class="sub-photo zoomable"
+                data-caption="Jimmy Sakala leading collaborative technical discussions and sprint planning with development workstation">
+                <img src="{{ url_for('static', filename='images/myself3.jpeg') }}"
+                  alt="Jimmy Sakala in technical group meeting with laptop" />
+                <span class="sub-label">Architecture Review & Coding Session</span>
+                <div class="zoom-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="sub-photo zoomable"
+                data-caption="Jimmy Sakala during collaborative software development and project sprint meetings">
+                <img src="{{ url_for('static', filename='images/myself4.jpeg') }}"
+                  alt="Jimmy Sakala during collaborative project presentation review" />
+                <span class="sub-label">Peer Code Review & Standup</span>
+                <div class="zoom-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="group-meeting-desc">
+              <h3>Collaborative System Design & Sprint Coordination</h3>
+              <p>
+                Leading and contributing to group development cycles: breaking down user stories into modular backend
+                components, performing peer code reviews, designing database ER diagrams, and aligning front-to-back
+                integration.
+              </p>
+              <div class="stack-tags">
+                <span class="tag">Agile Sprint</span>
+                <span class="tag">System Design</span>
+                <span class="tag">Code Reviews</span>
+                <span class="tag">Team Leadership</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Other Projects Grid -->
+        <div class="projects-secondary-grid">
+          <div class="project-card">
+            <div class="index mono">03</div>
+            <h3>Campus Event Planner & Scheduler</h3>
+            <p>Interactive platform designed for student organization coordinators to manage schedules, track event
+              registrations, and publish live activity feeds.</p>
+            <div class="stack">
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML5/CSS3</span>
+              <span class="tag">LocalStorage & APIs</span>
+            </div>
+            <div class="links">
+              <a href="https://github.com/CodeNomad-tech" target="_blank" rel="noopener">Code on GitHub →</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="index mono">04</div>
+            <h3>Modern Flask Portfolio & Engine</h3>
+            <p>High-performance personal web platform engineered with lightweight Flask routing, responsive dynamic
+              styling, contact messaging store, and image lightboxes.</p>
+            <div class="stack">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">Vanilla CSS</span>
+              <span class="tag">JSON API</span>
+            </div>
+            <div class="links">
+              <a href="https://github.com/CodeNomad-tech" target="_blank" rel="noopener">Code on GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= GDG & DEVFEST COMMUNITY LEADERSHIP ================= -->
+      <section class="panel" id="community">
+        <p class="eyebrow">git log --community --gdg-devfest</p>
+        <h2>Google Developer Group & DevFest Leadership</h2>
+
+        <div class="community-card">
+          <div class="community-header-bar">
+            <div class="gdg-brand-badge">
+              <span class="gdg-dot blue"></span>
+              <span class="gdg-dot red"></span>
+              <span class="gdg-dot yellow"></span>
+              <span class="gdg-dot green"></span>
+              <span class="gdg-brand-text">Google Developer Groups (GDG) Lusaka</span>
+            </div>
+            <span class="role-pill">Social Media Manager & Core Team</span>
+          </div>
+
+          <div class="community-body">
+            <div class="community-intro">
+              <h3>Developer Festival (DevFest Lusaka) — Community & Communications</h3>
+              <p class="lead-text">
+                Served as <strong>Social Media Manager</strong> for <strong>Google Developer Groups (GDG)
+                  Lusaka</strong> at <strong>DevFest</strong>, Zambia's flagship developer conference and technology
+                gathering.
+              </p>
+              <p>
+                Led digital marketing strategies, speaker promotion campaigns, live social coverage, technical
+                photography, and attendee engagement. Coordinated with Google Developer Experts (GDEs), game development
+                collectives (Zambia Game Developers Connect), and student innovators across universities to foster
+                active developer participation and elevate the tech ecosystem.
+              </p>
+            </div>
+
+            <!-- 3-Photo Showcase: myself6.jpeg, GDG.jpeg, ourselves.jpeg -->
+            <div class="community-gallery">
+
+              <!-- Photo 1: myself6.jpeg -->
+              <div class="comm-photo-item zoomable"
+                data-caption="Jimmy Sakala — Social Media Manager at DevFest Lusaka (Google Developer Groups)">
+                <div class="comm-img-frame">
+                  <img src="{{ url_for('static', filename='images/myself6.jpeg') }}"
+                    alt="Jimmy Sakala - DevFest Lusaka Social Media Manager" />
+                  <div class="comm-overlay-badge">
+                    <span>DevFest Social Media Manager</span>
+                  </div>
+                  <div class="zoom-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    <span>Expand view</span>
+                  </div>
+                </div>
+                <div class="comm-caption">
+                  <strong>Official DevFest Representative</strong>
+                  <p>On-site media lead, event communications, and attendee engagement.</p>
+                </div>
+              </div>
+
+              <!-- Photo 2: GDG.jpeg -->
+              <div class="comm-photo-item zoomable"
+                data-caption="Google Developer Groups DevFest Lusaka Team & Zambia Game Developers Connect">
+                <div class="comm-img-frame">
+                  <img src="{{ url_for('static', filename='images/GDG.jpeg') }}"
+                    alt="DevFest Lusaka Team & Zambia Game Developers Connect" />
+                  <div class="comm-overlay-badge">
+                    <span>DevFest Community & Game Devs</span>
+                  </div>
+                  <div class="zoom-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    <span>Expand view</span>
+                  </div>
+                </div>
+                <div class="comm-caption">
+                  <strong>Developer Festival Ecosystem</strong>
+                  <p>Volunteered to witness the Collaboration with engineers, game developers, speakers, and event leads
+                    as media lead.</p>
+                </div>
+              </div>
+
+              <!-- Photo 3: ourselves.jpeg -->
+              <div class="comm-photo-item zoomable"
+                data-caption="DevFest Lusaka Core Organizing Team celebrating with official Certificates of Appreciation from Google Developer Groups (Awarded to Jimmy Sakala)">
+                <div class="comm-img-frame">
+                  <img src="{{ url_for('static', filename='images/ourselves.jpeg') }}"
+                    alt="GDG Lusaka Team with Certificates of Appreciation" />
+                  <div class="comm-overlay-badge gold">
+                    <span>Official GDG Appreciation Award</span>
+                  </div>
+                  <div class="zoom-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    <span>Expand view</span>
+                  </div>
+                </div>
+                <div class="comm-caption">
+                  <strong>Recognition of Excellence</strong>
+                  <p>Awarded Certificate of Appreciation by GDG Lusaka for outstanding contribution & community passion.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Highlights Grid -->
+            <div class="comm-highlights-grid">
+              <div class="comm-stat-box">
+                <div class="stat-number">DevFest</div>
+                <div class="stat-desc">Zambia's premier Google developer conference</div>
+              </div>
+              <div class="comm-stat-box">
+                <div class="stat-number">Media & PR</div>
+                <div class="stat-desc">Digital campaigns, speaker highlights & live engagement</div>
+              </div>
+              <div class="comm-stat-box">
+                <div class="stat-number">Awarded</div>
+                <div class="stat-desc">Certificate of Appreciation from GDG Lusaka Organizers</div>
+              </div>
+            </div>
+
+            <div class="stack-tags" style="margin-top: 18px;">
+              <span class="tag">Google Developer Groups</span>
+              <span class="tag">DevFest Lusaka</span>
+              <span class="tag">Social Media Management</span>
+              <span class="tag">Community Leadership</span>
+              <span class="tag">Digital Marketing</span>
+              <span class="tag">Public Relations</span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EDUCATION & TRAVEL JOURNEY ================= -->
+      <section class="panel" id="education">
+        <p class="eyebrow">git log --education --journey --travel</p>
+        <h2>Education, Travel & Academic Journey</h2>
+
+        <div class="education-grid">
+
+          <!-- Education Main Timeline -->
+          <div class="timeline-wrapper">
+
+            <!-- Degree Milestone -->
+            <div class="timeline-item">
+              <div class="timeline-badge-year">2023 — Present</div>
+              <h3>University of Zambia (UNZA)</h3>
+              <div class="meta">Bachelor of Science in Software Engineering (Expected 2026)</div>
+              <ul>
+                <li>Mastering core engineering disciplines: Data Structures, Algorithms, Systems Architecture, Database
+                  Management Systems, and Object-Oriented Software Design.</li>
+                <li>Conducting practical software research, building robust software deliverables, and collaborating in
+                  team-oriented capstone projects.</li>
+              </ul>
+            </div>
+
+            <!-- Travel / Conference Milestone with myself1.jpeg -->
+            <div class="timeline-item travel-milestone">
+              <div class="timeline-badge-year highlight-badge">2026 Summit & Travel</div>
+              <h3>EILF-Zambia Summit — Travel & Academic Leadership</h3>
+              <div class="meta">Energy Infrastructure & Technology Assembly | Event Management Team</div>
+              <p class="travel-summary">
+                Represented emerging software innovators on the Event Management Team at the <strong>Energy
+                  Infrastructure Leaders Forum (EILF-Zambia 2026)</strong>. Traveled and collaborated with industry
+                leaders, energy specialists, and digital infrastructure pioneers.
+              </p>
+
+              <div class="travel-photo-card zoomable"
+                data-caption="Jimmy Sakala at the EILF-Zambia 2026 Summit (Event Management Team & Academic Travel)">
+                <img src="{{ url_for('static', filename='images/myself1.jpeg') }}"
+                  alt="Jimmy Sakala at EILF-Zambia summit" />
+                <div class="travel-photo-info">
+                  <strong>EILF-Zambia 2026 Summit</strong>
+                  <span>Academic Travel & Event Management</span>
+                </div>
+                <div class="zoom-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  <span>Click to view full photo</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Academic Aspirations Card with inspiration.jpeg -->
+          <div class="education-side-card">
+            <div class="aspiration-photo zoomable"
+              data-caption="Academic aspirations, software craftsmanship, and graduation goals">
+              <img src="{{ url_for('static', filename='images/inspiration.jpeg') }}"
+                alt="Academic Dedication and Graduation Aspirations" />
+              <div class="zoom-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </div>
+            </div>
+            <div class="aspiration-content">
+              <h4>Dedication to Excellence</h4>
+              <p>Committed to rigorous engineering standards, continuous learning, and translating academic excellence
+                into impactful software systems for Zambia and global tech ecosystems.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= CERTIFICATIONS & HONORS ================= -->
+      <section class="panel" id="certifications">
+        <p class="eyebrow">cat ~/credentials/certificates.json</p>
+        <h2>Certifications & Honors</h2>
+
+        <div class="certificate-showcase">
+          <div class="cert-img-col zoomable"
+            data-caption="Sparknext Learning Hub — Certificate of Excellence awarded to Jimmy James Sakala for facilitating 'The Byte Zone' at 'The Great Skill Circuit' (11th April 2026)">
+            <div class="cert-frame">
+              <img src="{{ url_for('static', filename='images/sparknext_certificate.jpeg') }}"
+                alt="Sparknext Certificate of Excellence - Jimmy James Sakala" />
+              <div class="zoom-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+                <span>Click to view verified certificate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-details-col">
+            <span class="cert-badge">Honors Award</span>
+            <h3>Certificate of Excellence — Sparknext Learning Hub</h3>
+            <p class="cert-meta">Awarded to <strong>Jimmy James Sakala</strong> | "The Great Skill Circuit"</p>
+            <blockquote class="cert-quote">
+              “For leading and facilitating <strong>‘The Byte Zone’</strong> at The Great Skill Circuit. Your guidance,
+              clarity, and enthusiasm transformed the room into a dynamic space for digital problem-solving.”
+            </blockquote>
+            <div class="cert-tags">
+              <span class="tag">Workshop Leadership</span>
+              <span class="tag">Digital Problem Solving</span>
+              <span class="tag">Technical Facilitation</span>
+              <span class="tag">Community Mentorship</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section class="panel" id="contact">
+        <p class="eyebrow">curl -X POST /api/contact</p>
+        <h2>Get in Touch</h2>
+
+        <div class="contact-grid">
+
+          <div class="contact-info-col">
+            <p class="contact-lead">
+              I am actively looking for <strong>software engineering internships</strong>, full-stack opportunities, and
+              collaborative technical projects. Let's connect!
+            </p>
+
+            <div class="contact-links-list">
+              <a href="mailto:jamessakala494@gmail.com" class="contact-link-item">
+                <div class="contact-icon">✉</div>
+                <div>
+                  <div class="contact-type">Direct Email</div>
+                  <div class="contact-val">jamessakala494@gmail.com</div>
+                </div>
+              </a>
+
+              <a href="https://www.linkedin.com/in/jimmy-james-%F0%9F%91%BE-331b46385/" target="_blank" rel="noopener"
+                class="contact-link-item">
+                <div class="contact-icon">in</div>
+                <div>
+                  <div class="contact-type">LinkedIn Profile</div>
+                  <div class="contact-val">Jimmy James (CodeNomad)</div>
+                </div>
+              </a>
+
+              <a href="https://github.com/CodeNomad-tech" target="_blank" rel="noopener" class="contact-link-item">
+                <div class="contact-icon">⌥</div>
+                <div>
+                  <div class="contact-type">GitHub Profile</div>
+                  <div class="contact-val">github.com/CodeNomad-tech</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-col">
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Alex Banda" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="alex@company.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4"
+                  placeholder="Hello Jimmy, we loved your project presentation and would like to talk about an engineering role..."
+                  required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit">
+                <span>Send Message</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+              <div class="form-status" id="formStatus"></div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Interactive Lightbox Modal for Full-Resolution Image Viewing -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+      <img src="" alt="Enlarged view" id="lightboxImg" class="lightbox-image" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
