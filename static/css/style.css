@@ -48,6 +48,116 @@
   --glow-blue: 0 0 35px rgba(59, 130, 246, 0.2);
 }
 
+/* Light Theme Palette */
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+  --border: #e2e8f0;
+  --border-focus: #2563eb;
+  --border-light: rgba(15, 23, 42, 0.08);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-dim: rgba(37, 99, 235, 0.1);
+  --accent-teal: #059669;
+  --accent-teal-dim: rgba(5, 150, 105, 0.12);
+
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+  --glow-blue: 0 0 35px rgba(37, 99, 235, 0.14);
+}
+
+[data-theme="light"] .ambient-glow {
+  opacity: 0.12;
+}
+
+/* Keep dark-surface terminal & image overlay captions legible in light mode */
+[data-theme="light"] .terminal-bar .title {
+  color: #8e9bb3;
+}
+
+[data-theme="light"] .terminal-body .line {
+  color: #c4cddf;
+}
+
+[data-theme="light"] .terminal-body .line .out {
+  color: #f0f4fc;
+}
+
+[data-theme="light"] .hero-status-pill,
+[data-theme="light"] .zoom-badge,
+[data-theme="light"] .photo-overlay-caption,
+[data-theme="light"] .lightbox-caption {
+  color: #f0f4fc;
+}
+
+/* Theme Toggle Controls */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+
+[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+.sidebar-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.sidebar-actions-row .back-home {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.mobile-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-floating {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 50;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+
 /* Global Resets */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -1572,6 +1682,10 @@ img {
   padding: 24px;
   align-items: center;
   box-shadow: var(--shadow-md);
+}
+
+.certificate-showcase + .certificate-showcase {
+  margin-top: 24px;
 }
 
 .cert-frame {

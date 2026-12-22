@@ -195,4 +195,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   })();
 
+  // 6. Light / Dark Theme Toggle
+  (function initThemeToggle() {
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+    if (!toggles.length) return;
+
+    const getTheme = () =>
+      document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+    const syncButtons = (theme) => {
+      const nextLabel = theme === 'light' ? 'Dark' : 'Light';
+      toggles.forEach((btn) => {
+        const label = btn.querySelector('.theme-label');
+        if (label) label.textContent = nextLabel;
+        btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+        btn.setAttribute('title', `Switch to ${nextLabel.toLowerCase()} mode`);
+      });
+    };
+
+    syncButtons(getTheme());
+
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = getTheme() === 'light' ? 'dark' : 'light';
+        if (next === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('portfolio-theme', next);
+        } catch (e) {}
+        syncButtons(next);
+      });
+    });
+  })();
+
 });
