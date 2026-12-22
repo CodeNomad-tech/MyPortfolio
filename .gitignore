@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.vercel
+.env
+venv/
+.venv/
+messages.json

@@ -19,7 +19,11 @@ import re
 
 app = Flask(__name__)
 
-MESSAGES_FILE = os.path.join(os.path.dirname(__file__), "messages.json")
+MESSAGES_FILE = (
+    "/tmp/messages.json"
+    if os.environ.get("VERCEL")
+    else os.path.join(os.path.dirname(__file__), "messages.json")
+)
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
