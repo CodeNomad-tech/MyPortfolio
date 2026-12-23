@@ -95,9 +95,15 @@
 
 [data-theme="light"] .hero-status-pill,
 [data-theme="light"] .zoom-badge,
+[data-theme="light"] .sub-label,
 [data-theme="light"] .photo-overlay-caption,
 [data-theme="light"] .lightbox-caption {
   color: #f0f4fc;
+}
+
+[data-theme="light"] .tag {
+  background: var(--accent-dim);
+  border-color: rgba(37, 99, 235, 0.22);
 }
 
 /* Theme Toggle Controls */
